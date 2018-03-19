@@ -9,4 +9,5 @@ Topics
 
 About
 ------
-Wiki author: Rikka0w0
+Developers: [Zhiyuan Wan](https://github.com/rgwan), [Rikka0w0](https://github.com/rikka0w0)
+Wiki author: [Rikka0w0](https://github.com/rikka0w0)
