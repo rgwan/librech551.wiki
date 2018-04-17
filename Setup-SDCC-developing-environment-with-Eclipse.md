@@ -5,8 +5,9 @@ such as find usage, refactor, code navigation, version control, e.t.c...
 
 Pre-requests
 -------------
-This post will guide you to setup a SDCC environment with Eclipse CDT. (__The following method only applys to Windows x86/x64__).
-We need to have the following downloaded:
+This post will guide you to setup a SDCC environment with Eclipse CDT. (__The following method only applys to Windows x86/x64__, however, setting up Eclipse on Linux is similar and this article could be used as a reference).
+
+We need the following as pre-requests:
 1. [Java Development Kit(JDK) 1.8 64-Bit](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html)
 2. [Eclipse 64-Bit](http://www.eclipse.org/downloads/)
 3. [Eclipse CDT](http://www.eclipse.org/cdt/downloads.php)
@@ -14,7 +15,7 @@ We need to have the following downloaded:
 5. MSYS
 6. SDCC
 
-__I have packed Eclipse SDCC plugin, SDCC and MSYS in a single zip file and it is ready to use. [Download is available](sdcc_eclipse.zip) ([Baidu Pan alternative](https://pan.baidu.com/s/1TXZvU_0y5KY_oorAamsSYQ)).__
+__Eclipse SDCC plugin, SDCC and MSYS are packed in a single zip file and it is ready to use. [Download is available](sdcc_eclipse.zip) ([Baidu Pan alternative](https://pan.baidu.com/s/1TXZvU_0y5KY_oorAamsSYQ)).__
 
 Environment Setup
 -----------------
@@ -42,7 +43,8 @@ You may also add `<yourpath>\sdcc\include\mcs51` to include headers for 8051 pro
 
 4. Go to tab "Build Steps", type `packihx ${ProjName}.ihx > ${ProjName}.hex & makebin -p ${ProjName}.ihx ${ProjName}.bin` for Post-build steps command, 
 this tells SDCC to create .hex file and .bin file, which is required for programming the microcontroller.
-5. Click "Apply and Close", happy coding!
+5. Go to "C/C++ General -> Preprocessor Include Paths, Macros etc.", In tab "Entries", choose "GNU C", select "CDT User Setting Entries", then hit the "Add" button. Click the combobox on the left-top corner of the window and choose "Preprocessor Macro", in field "Name", type `__SDCC` and put `1` for its value. Repeat same procedure for macro `SDCC`. This gives you better experience when you navigating through the source code.
+6. Click "Apply and Close", happy coding!
 
 
 What kind of patches have been done to Eclipse SDCC to make it work:
