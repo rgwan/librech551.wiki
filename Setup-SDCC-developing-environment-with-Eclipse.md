@@ -1,11 +1,13 @@
-Eclipse is a popular JAVA IDE, with the aid of Eclipse CDT plugin, it becomes a good IDE for C/C++ development. 
+Eclipse is a popular JAVA IDE, with the aid of Eclipse CDT plugin, it becomes a powerful IDE for C/C++ development. 
 Eclipse CDT offers much more functions and flexibility than conventional embedded-system IDEs 
 (Keil uVersion, IAR, ST Vistual Develop, e.t.c...), 
-such as find usage, refactor, code navigation, version control, e.t.c...
+such as find usage, refactor, code navigation, integrated support for version control systems, e.t.c...
+
+Although it is possible to let the Eclipse use the Keil C51 compiler, this approach is not recommended, since: 1. Keil C51 compiler is Windows only, 2. Lots of modern C features are not supported. Therefore Eclipse CDT + SDCC should be preferred. 
 
 Pre-requests
 -------------
-This post will guide you to setup a SDCC environment with Eclipse CDT. (__The following method only applys to Windows x86/x64__, however, setting up Eclipse on Linux is similar and this article could be used as a reference).
+This post will guide you through the setup of SDCC compiler and Eclipse CDT. (__The following method only applys to Windows x86/x64__, however, setting up Eclipse on Linux is similar and this article could be used as a reference).
 
 We need the following as pre-requests:
 1. [Java Development Kit(JDK) 1.8 64-Bit](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html)
@@ -20,9 +22,9 @@ __Eclipse SDCC plugin, SDCC and MSYS are packed in a single zip file and it is r
 Environment Setup
 -----------------
 1. Install Eclipse CDT (Necessary for C/C++ development) after install eclipse, launch it and click the "Help" menu,
-then "Install New Software". Put `http://download.eclipse.org/tools/cdt/releases/9.3/` in the textbox next to "Work with:".
-Hit enter and wait for freshing. CDT is massive, in this case we only need few components, so if you want to reduce disk usage, then only check
-`CDT Main Features`->`C/C++ Development Tools`. Restart Eclipse after CDT installation.
+then "Install New Software". Put `http://download.eclipse.org/tools/cdt/releases/9.3/` in the "Work with:" textbox.
+Hit enter and wait for its response. CDT is massive, in this case we only need few components, so only check
+`CDT Main Features`->`C/C++ Development Tools` to reduce disk usage. Restart Eclipse after CDT installation.
 
 2. Unzip SDCC and MYSY to any folder, e.g. `D:\Software\Develop\sdcc\bin` and `D:\Software\Develop\msys\bin`.
 In Eclipse, go to "Windows" -> "Preference", then on left hand side, navigate through "C/C++ -> Build -> Environment",
@@ -30,7 +32,7 @@ Add a new environment variable called `PATH`, its value should be SDCC path plus
 
 ![Image](sdcc_path.png)
 
-3. Unzip Eclipse SDCC plugin to the `dropins` folder under Eclipse install directory. After this, restart Eclipse, environment setup is complete.
+3. Unzip the Eclipse SDCC plugin to the `dropins` folder under Eclipse install directory, then restart Eclipse. Dev environment setup is now complete.
 
 Create Your First Project
 -------------------------
@@ -57,3 +59,7 @@ The original [Eclipse SDCC plugin](https://sourceforge.net/projects/eclipse-sdcc
 3. Replace `dropins\net.sourceforge.eclipsesdcc-1.0.0-win32.x86\plugins\net.sourceforge.eclipsesdcc_1.0.0\os\win32\x86\sh.exe` with `<somewhere>\msys\bin\sh.exe`
 4. Copy everything inside `D:\Software\eclipse\dropins\net.sourceforge.eclipsesdcc-1.0.0-win32.x86\plugins\net.sourceforge.eclipsesdcc_1.0.0\os\win32\x86` to `D:\Software\eclipse\dropins\net.sourceforge.eclipsesdcc-1.0.0-win32.x86\plugins\net.sourceforge.eclipsesdcc_1.0.0\os\win32`
 so that it works on 64-bit systems.
+
+Notes:
+------------------------------------------------------------------
+The same development environment (SDCC+Eclipse) can be used for STM8 development, there's a heavily patched and experimental GDB which enables the on-chip debugging for STM8. On-chip debugging is not support on CH55x devices.
